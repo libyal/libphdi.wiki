@@ -53,13 +53,13 @@ Files not defined in the files-file are ignored by the test.
 
 E.g. if the basic test set sub directory contains the files:
 ```
-image1.vhd
-image2.vhd
+harddisk.hdd
+harddisk2.hdd
 ```
 
 and only the first file needs to be tested, the files-file can then be defined as:
 ```
-image1.vhd
+harddisk.hdd
 ```
 
 ## Detecting memory leakage

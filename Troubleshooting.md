@@ -75,7 +75,7 @@ make
 
 Run the crashing tool with a debugger, e.g.:
 ```
-gdb --ex r --args phdiinfo image.vhd
+gdb --ex r --args phdiinfo harddisk.hdd
 ```
 
 Generate a back trace:

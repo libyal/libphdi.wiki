@@ -1,5 +1,5 @@
 # Introduction
-To mount a VHD image you can use phdimount.
+To mount a Parallels Hard Disk image file you can use phdimount.
 
 There is support for the following back-ends:
 
@@ -10,14 +10,14 @@ There is support for the following back-ends:
 To build phdimount see [Building](https://github.com/libyal/libphdi/wiki/Building).
 
 # Mounting
-To mount a VHD image:
+To mount a PHDI image:
 ```
-phdimount image.vhd /mnt/phdiimage/
+phdimount image/DiskDescriptor.xml /mnt/fuse
 ```
 
 This will expose a device file that provides the RAW storage media data contained in the PHDI image.
 ```
-/mnt/phdiimage/phdi1
+/mnt/fuse/phdi1
 ```
 
 If you get the error:
@@ -28,8 +28,22 @@ No sub system to mount PHDI.
 That means fuse was not detected when building the phditools, check if you have fuse-dev installed and if ./configure is able to detect it.
 The last part of the ./configure output shows you this in an overview.
 
-## Why is /mnt/phdiimage/ not accessible as root
-By default fuse prevents root access to the mount point when a VHD image is mounted.
+If your operating system supports loop devices, such as Linux, mount can be used
+to mount the device file as a loop device:
+```
+mount -o loop,ro,offset=${OFFSET} /mnt/fuse/phdi1 /mnt/file_system
+```
+
+Make sure to define ${OFFSET} to contan the byte offset, relative to the start
+of the device file, of the start of the file system.
+
+On Mac OS hdiutil can be used to mount the device file:
+```
+hdiutil attach -imagekey diskimage-class=CRawDiskImage -nomount /mnt/fuse/phdi1
+```
+
+## Why is /mnt/fuse not accessible as root
+By default fuse prevents root access to the mount point when a PHDI image is mounted.
 To enable this functionality first check the fuse documentation.
 
 Make sure the fuse configuration file:
@@ -44,13 +58,13 @@ user_allow_other
 
 Pass "allow_root" to the fuse sub system using the phdimount -X option:
 ```
-phdimount -X allow_root image.vhd /mnt/phdiimage/
+phdimount -X allow_root image/DiskDescriptor.xml /mnt/fuse
 ```
 
 ## Windows
-To mount a VHD image on Windows:
+To mount a PHDI image on Windows:
 ```
-phdimount image.vhd x:
+phdimount image/DiskDescriptor.xml x:
 ```
 
 At the moment the phdimount keeps a hold on the console.
@@ -61,14 +75,14 @@ X:\PHDI1
 ```
 
 # Unmounting
-You can unmount /mnt/phdiimage/ using umount:
+You can unmount /mnt/fuse using umount:
 ```
-umount /mnt/phdiimage/
+umount /mnt/fuse
 ```
 
 Or fusermount:
 ```
-fusermount -u /mnt/phdiimage/
+fusermount -u /mnt/fuse
 ```
 
 ## Windows

@@ -54,7 +54,7 @@ Files not defined in the files-file are ignored by the test.
 E.g. if the basic test set sub directory contains the files:
 ```
 harddisk.hdd
-harddisk2.hdd
+removable.hdd
 ```
 
 and only the first file needs to be tested, the files-file can then be defined as:

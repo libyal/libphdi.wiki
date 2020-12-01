@@ -47,6 +47,8 @@ To retrieve the source from the git repository make sure to install:
 * autopoint or gettextize
 * libtoolize
 * pkg-config
+* flex
+* byacc
 
 To download and prepare the source for building run:
 ```
@@ -61,14 +63,14 @@ The source from the git repository will not work without synchronizing the libra
 ### Debian/Ubuntu
 On Debian based Linux distributions such as Ubuntu install the following packages:
 ```
-sudo apt install git autoconf automake autopoint libtool pkg-config
+sudo apt install git autoconf automake autopoint libtool pkg-config flex bison
 ```
 
 ### macOS
 On macOS the XCode command line tools no longer provide the autotools you can obtain them e.g. via [MacPorts](https://www.macports.org/).
 Install the following packages:
 ```
-sudo port install git autoconf automake gettext libtool pkgconfig
+sudo port install git autoconf automake gettext libtool pkgconfig flex byacc
 ```
 
 ### Microsoft Visual Studio
@@ -77,6 +79,7 @@ Since Microsoft Visual Studio does not come with a Unix shell or equivalent you'
 git clone https://github.com/libyal/libphdi.git
 cd libphdi\
 .\synclibs.ps1
+.\syncwinflexbison.ps1
 .\autogen.ps1
 ```
 
@@ -86,6 +89,10 @@ Before you build the libphdi source code using the GNU Compiler Collection (GCC)
 
 * On a Linux system make sure you have build-essential (Debian-based) or the Development Tools (RedHat-based) packages installed.
 * On a macOS system make sure you have XCode (with command line tools) or MacPorts (or equivalent) installed.
+
+Also make sure to have the following dependencies including source headers installed:
+* flex
+* byacc
 
 If you want to be able to use phdimount, make sure that:
 
@@ -140,6 +147,13 @@ To make static executables add --enable-static-executables=yes to configure, .e.
 ./configure --enable-static-executables=yes
 ```
 
+Check if the executables can be run.
+
+Disable multi-thread support with `--enable-multi-threading-support=no` if you get an error similar to:
+```
+libcthreads_read_write_lock_grab_for_write: unable to lock read/write lock for write with error: Deadlock condition detected.
+```
+
 ## Python-bindings
 To compile the Python-bindings you'll need the Python development files.
 
@@ -160,11 +174,14 @@ If you want to use Cygwin to build libphdi make sure to have the following packa
 * automake
 * binutils
 * gcc-core
-* gettext
+* gcc-g++
+* gettext-devel
 * libiconv
 * libtool
 * make
 * pkg-config
+* flex
+* byacc
 
 After following the GNU Compiler Collection (GCC) build instructions you should end up with the following DLL:
 ```
@@ -213,7 +230,8 @@ To build libphdi on Sun Solaris make sure that /usr/ccs/bin and /usr/sfw/bin are
 # Using Minimalist GNU for Windows (MinGW)
 To compile libphdi using MinGW you'll need:
 * MinGW
-
+* flex
+* byacc
 
 To build use:
 ```
@@ -472,7 +490,7 @@ This will create a subdirectory named vs2010 which contains the Visual Studio
 
 To build libphdi using the Debian package tools make sure you have the following packages installed:
 ```
-sudo apt install build-essential debhelper fakeroot autotools-dev libfuse-dev python-all-dev python3-all-dev
+sudo apt install build-essential debhelper fakeroot autotools-dev flex bison libfuse-dev python-dev python-setuptools python3-dev python3-setuptools
 ```
 
 If you downloaded the source using git make sure to run ./configure at least once to generate the dpkg packaging files.
@@ -497,10 +515,21 @@ To install, e.g. the library:
 sudo dpkg -i libphdi_<version>-1_<arch>.deb
 ```
 
+## Troubleshooting
+
+```
+dpkg-source: error: can't build with source format '3.0 (quilt)': no upstream tarball' found at ../libphdi-<version>.orig.tar.{bz2,gz,lzma,xz}
+```
+
+This means dpkg-buildpackage cannot find the source distribution package. Make sure it is provided as:
+```
+../libphdi-<version>.orig.tar.gz
+```
+
 # Using RedHat package tools (RPM)
 To build libphdi using the RedHat package tools make sure you have the following packages installed:
 ```
-dnf install rpm-build fuse-devel python-devel python3-devel
+dnf install rpm-build flex byacc fuse-devel python-devel python3-devel
 ```
 
 To build:

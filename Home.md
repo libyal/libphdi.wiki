@@ -13,5 +13,5 @@ For more information see:
 
 * [How to build from source](https://github.com/libyal/libphdi/wiki/Building)
 * [Downloads](https://github.com/libyal/libphdi/releases)
-* [Documentation](https://github.com/libyal/libphdi/tree/master/documentation)
+* [Documentation](https://github.com/libyal/libphdi/tree/main/documentation)
 

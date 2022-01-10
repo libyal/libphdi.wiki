@@ -170,7 +170,7 @@ To compile the Python-bindings you'll need the Python development files.
 
 Make sure that on:
 
-* a Linux machine, you have python-dev (Debian-based) or python-devel (RedHat-based) installed.
+* a Linux machine, you have python3-dev (Debian-based) or python3-devel (RedHat-based) installed.
 * a macOS machine, XCode if you're using a different Python source tree see macOS notes below.
 
 Adding --enable-python when running ./configure will enable the Python-bindings to be build.
@@ -501,7 +501,7 @@ This will create a subdirectory named vs2010 which contains the Visual Studio
 
 To build libphdi using the Debian package tools make sure you have the following packages installed:
 ```
-sudo apt install build-essential debhelper fakeroot autotools-dev flex bison libfuse-dev python-dev python-setuptools python3-dev python3-setuptools
+sudo apt install build-essential debhelper fakeroot autotools-dev flex bison libfuse-dev python3-dev python3-setuptools
 ```
 
 If you downloaded the source using git make sure to run ./configure at least once to generate the dpkg packaging files.
@@ -540,7 +540,7 @@ This means dpkg-buildpackage cannot find the source distribution package. Make s
 # Using RedHat package tools (RPM)
 To build libphdi using the RedHat package tools make sure you have the following packages installed:
 ```
-dnf install rpm-build flex byacc fuse-devel python-devel python3-devel
+dnf install rpm-build flex byacc fuse-devel python3-devel
 ```
 
 To build:

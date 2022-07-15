@@ -9,7 +9,14 @@ Read supported file formats:
 
 * Version 2
 
-PHDI format features not supported at the moment:
+Supported image types:
+
+* Fixed-size (plain) hard disk image
+* Dynamic-size (expanding) hard disk image
+* Split hard disk image
+* Differential (or differencing) hard disk image
+
+Unsupported format features:
 
 * Version 1
 * Snapshots
